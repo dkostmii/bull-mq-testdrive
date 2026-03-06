@@ -4,7 +4,9 @@ import { connection, queueName } from './connection';
 const worker = new Worker(
   queueName,
   async (job: Job) => {
-    console.log(`Processing job ${job.id} (Attempt ${job.attemptsMade + 1}) with data:`, job.data);
+    const now = new Date().toLocaleString();
+    console.log(`[${now}] Processing job ${job.id} (Name: ${job.name}, Attempt: ${job.attemptsMade + 1})`);
+    console.log(`Data:`, job.data);
     
     // Simulate failure for retry demo
     if (job.data.shouldFail) {
@@ -15,8 +17,8 @@ const worker = new Worker(
     // Simulate some work
     await new Promise((resolve) => setTimeout(resolve, 2000));
     
-    console.log(`Job ${job.id} completed!`);
-    return { status: 'success', jobId: job.id };
+    console.log(`[${now}] Job ${job.id} completed!`);
+    return { status: 'success', jobId: job.id, executedAt: now };
   },
   { connection }
 );

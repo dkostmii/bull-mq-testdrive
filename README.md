@@ -97,6 +97,32 @@ curl -X POST http://localhost:3000/jobs \
 curl http://localhost:3000/jobs/status/retry_test
 ```
 
+### Job Scheduler (Repeatable Jobs)
+
+#### Upsert a Scheduler (Every minute)
+**POST** `/scheduler`
+```bash
+curl -X POST http://localhost:3000/scheduler \
+     -H "Content-Type: application/json" \
+     -d '{
+       "name": "minute-logger",
+       "cron": "* * * * *",
+       "data": {"message": "Ticking every minute"}
+     }'
+```
+
+#### List All Schedulers
+**GET** `/schedulers`
+```bash
+curl http://localhost:3000/schedulers
+```
+
+#### Remove a Scheduler
+**DELETE** `/scheduler/:name`
+```bash
+curl -X DELETE http://localhost:3000/scheduler/minute-logger
+```
+
 ## Monitoring
 
 You can visualize the queue and jobs using **Bull-board**:
